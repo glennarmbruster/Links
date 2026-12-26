@@ -2,10 +2,10 @@
    The page is fetched from the network first so a new version shows up the next time the app opens; if the network is
    slow or offline it falls back to the saved copy after 4 s. A site icon is saved only after the page has shown it
    (the page posts its address), so failed icon lookups are never stored. */
-const CACHE = 'goobs-links-v1';
+const CACHE = 'goobs-links-v2';
 const ICONS = 'goobs-links-icons';
 const PREFIX = 'goobs-links-';
-const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const SHELL = ['./', 'index.html', 'manifest.json', 'favicon.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const WAIT_MS = 4000, MAX_ICONS = 400;
 
 self.addEventListener('install', e => {

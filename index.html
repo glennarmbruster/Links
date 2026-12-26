@@ -6,7 +6,7 @@
 <title>Links</title>
 <meta name="description" content="Your bookmarks in one place: groups, search, favorites, list or icon view. Stays on this device.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Links">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try { var t = localStorage.getItem('goobs-links-theme'); if (t === 'light' || t === 'blue' || t === 'halloween') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* fine: follow the phone */ }</script>
+<script>try { var t = localStorage.getItem('goobs-links-theme'); if (t === 'blue') { t = 'dark'; localStorage.setItem('goobs-links-theme', 'dark'); } var b = { light: '#f3f5f9', dark: '#141b28', sand: '#faf6ee', rose: '#fdf5f8', halloween: '#1c1026', christmas: '#14532d', fall: '#9a3412' }; if (b[t]) { document.documentElement.setAttribute('data-theme', t); document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) { m.dataset.orig = m.content; m.content = b[t]; }); } } catch (e) { /* fine: follow the phone */ }</script>
 <style>
 :root{
   --bg:#f5f4ef; --card:#ffffff; --ink:#1b2420; --muted:#66736d; --line:#e2e0d6; --soft:#efede5;
@@ -139,25 +139,64 @@ dialog::backdrop{background:rgba(10,15,12,.55)}
 @media (prefers-reduced-motion:no-preference){.btn,.fab{transition:transform .08s}}
 
 .syncbadge{flex:none;white-space:nowrap;border:1px solid var(--line,#d5dbe0);background:var(--card,#fff);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
-.syncbadge.ok{color:#15803d}.syncbadge.bad{color:#b91c1c}
+.syncbadge.ok{color:var(--ok)}.syncbadge.bad{color:var(--bad)}
 .seg{display:flex;gap:8px;margin-top:6px}.seg .chip{flex:1;text-align:center}
 
-:root{--accent:#2563eb;--accent-soft:#dbe6fd;--bg:#f3f5f9;--soft:#e9edf4;--line:#dde2ea}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){--accent:#7aa2ff;--accent-ink:#0b1330;--accent-soft:#18233f;--bg:#0e1116;--card:#171b22;--soft:#1e232c;--line:#283040}}
-/* Themes (per device, View button): Auto follows the phone; the rest are picked */
+:root{--accent:#2563eb;--accent-soft:#dbe6fd;--bg:#f3f5f9;--soft:#e9edf4;--line:#dde2ea;--watch:#7e22ce;--watch-soft:#f3e8ff;--fav-bg:#f8fafc;--cal-bg:#ffffff;--cal-ink:#1b2420}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--accent:#7aa2ff;--accent-ink:#0b1330;--accent-soft:#18233f;--bg:#0e1116;--card:#171b22;--soft:#1e232c;--line:#283040;--watch:#d8b4fe;--watch-soft:#331e4d;--fav-bg:#dce3ef;--cal-bg:#1f2633;--cal-ink:#eef2f8}}
+/* Themes (per device, View button): Phone follows the device; the rest are picked */
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="blue"]{
+:root[data-theme="dark"],:root[data-theme="blue"]{
   --bg:#141b28;--card:#1b2435;--soft:#232e43;--line:#2d3a52;--ink:#e2e8f1;--muted:#97a4ba;
   --accent:#8eaedf;--accent-ink:#0e1626;--accent-soft:#24344f;
   --bad:#f28b82;--bad-soft:#3a1f22;--warn:#e9c27a;--warn-soft:#3a3020;--ok:#8fd4a6;--ok-soft:#1b3326;
+  --watch:#d8b4fe;--watch-soft:#31224a;--fav-bg:#dce3ef;--cal-bg:#232f45;--cal-ink:#eef2f8;
   --shadow:none;color-scheme:dark}
+:root[data-theme="sand"]{
+  --accent:#a16207;--accent-ink:#ffffff;--accent-soft:#f6e7c8;--bg:#faf6ee;--card:#fffdf8;--soft:#f2ebdc;--line:#e6dcc8;--ink:#2d261b;--muted:#6f6555;
+  --fav-bg:#fdfaf2;--cal-bg:#fffdf8;--cal-ink:#2d261b;color-scheme:light}
+:root[data-theme="rose"]{
+  --accent:#be185d;--accent-ink:#ffffff;--accent-soft:#fbdbe8;--bg:#fdf5f8;--card:#ffffff;--soft:#f8e8ef;--line:#efd6e1;--ink:#2e1a24;--muted:#76606b;
+  --fav-bg:#fff9fb;--cal-bg:#ffffff;--cal-ink:#2e1a24;color-scheme:light}
 :root[data-theme="halloween"]{
   --bg:#140b1c;--card:#22142e;--soft:#2f1d3d;--line:#3a2549;--ink:#f6ecff;--muted:#b9a3c9;
   --accent:#ff7a1a;--accent-ink:#1c1026;--accent-soft:#3d2236;
   --bad:#ff5a5f;--bad-soft:#3d1a24;--warn:#ffb02e;--warn-soft:#3d2a16;--ok:#7ee35a;--ok-soft:#1d3320;
+  --watch:#e9d5ff;--watch-soft:#3b1f54;--fav-bg:#e5dcf2;--cal-bg:#2c1a3b;--cal-ink:#f6ecff;
   --shadow:none;color-scheme:dark}
 :root[data-theme="halloween"] body{background:radial-gradient(120% 50% at 50% -10%,#3d1f52 0,transparent 60%) no-repeat,var(--bg)}
 :root[data-theme="halloween"] .star{color:#ffb02e}
+:root[data-theme="christmas"]{
+  --accent:#b91c1c;--accent-ink:#ffffff;--accent-soft:#fbe0dd;--bg:#f7f4ec;--card:#fffefb;--soft:#eef0e6;--line:#dfe3d3;--ink:#1f2a1f;--muted:#5d6b5a;
+  --fav-bg:#fbfaf5;--cal-bg:#fffefb;--cal-ink:#1f2a1f;color-scheme:light}
+:root[data-theme="fall"]{
+  --accent:#c2410c;--accent-ink:#ffffff;--accent-soft:#fde3cf;--bg:#fbf3e7;--card:#fffaf2;--soft:#f6e7d2;--line:#ecd8bd;--ink:#2f2116;--muted:#7a6250;
+  --fav-bg:#fdf8ef;--cal-bg:#fffaf2;--cal-ink:#2f2116;color-scheme:light}
+:root[data-theme="christmas"] header.top{background:linear-gradient(180deg,#14532d,#166534);color:#fff;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-theme="christmas"] header.top .sub{color:#d9f2df}
+:root[data-theme="christmas"] header.top .btn.ghost{color:#fff}
+:root[data-theme="christmas"] header.top .btn.primary{background:#b91c1c;border-color:rgba(255,255,255,.35);color:#fff}
+:root[data-theme="christmas"] header.top .syncbadge{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+:root[data-theme="fall"] header.top{background:linear-gradient(180deg,#9a3412,#c2410c);color:#fff;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-theme="fall"] header.top .sub{color:#ffe4cf}
+:root[data-theme="fall"] header.top .btn.ghost{color:#fff}
+:root[data-theme="fall"] header.top .btn.primary{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.42);color:#fff}
+:root[data-theme="fall"] header.top .syncbadge{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:none}
+:root[data-theme="christmas"] .deco.xmas,:root[data-theme="fall"] .deco.fall{display:block}
+.deco i{position:absolute;top:-40px;font-style:normal;opacity:.55;animation:seasonfall linear infinite}
+.deco.xmas i{color:#9fb7c9;font-size:16px}
+.deco.fall i{font-size:20px;opacity:.5}
+@keyframes seasonfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(40px,110vh) rotate(260deg)}}
+.lights{position:absolute;bottom:-7px;left:0;right:0;height:14px;display:flex;justify-content:space-around;pointer-events:none;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:3px;border-top:1.5px solid #14532d}
+.lights b{width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:2px;box-shadow:0 0 8px currentColor;animation:twinkle 2.4s infinite}
+.lights b:nth-child(4n+1){color:#ef4444;background:#ef4444}.lights b:nth-child(4n+2){color:#facc15;background:#facc15;animation-delay:.6s}.lights b:nth-child(4n+3){color:#22c55e;background:#22c55e;animation-delay:1.2s}.lights b:nth-child(4n){color:#60a5fa;background:#60a5fa;animation-delay:1.8s}
+@keyframes twinkle{50%{opacity:.35}}
+:root:not([data-theme="christmas"]) .lights{display:none}
+@media (prefers-reduced-motion:reduce){.deco i{animation:none;display:none}.lights b{animation:none}}
+main,header.top,.tabbar{position:relative;z-index:1}
+header.top{position:sticky;z-index:16}
 .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 2px}
 .themes [role=button]{border-radius:14px;border:2px solid transparent;background:var(--soft);color:var(--ink);padding:8px 0;font:inherit;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:0}
 .themes [role=button][aria-pressed="true"]{border-color:var(--accent)}
@@ -202,10 +241,30 @@ body.has-tabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}body.has-ta
 .hbtn{min-width:44px;padding:0 10px;font-size:18px}
 .search{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:10px 0 4px}
 .search input{border-radius:12px;background:var(--card)}
-.ico{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--soft);font-weight:800;color:#fff;font-size:17px;letter-spacing:-.02em}
+.search-row{display:flex;align-items:center;gap:12px}
+.search-row input{flex:1;min-width:0}
+.desk-kbd{display:none}
+.lrow .nm,.lrow .host{display:block}
+.sec-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
+  .search{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px)}
+  .tabbar{background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
+}
+.ico{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--soft);font-weight:800;color:#fff;font-size:17px;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(127,127,127,.16)}
 .ico{position:relative}
-.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#fff;opacity:0}
+.ico.has-img{color:transparent;background:var(--fav-bg,#fff)!important}
+.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--fav-bg,#fff);opacity:0;border-radius:inherit}
+.ico img.fav{object-fit:contain;padding:18%}
 .ico img.ok{opacity:1}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .grid:not(.arrange) .gi .ico{transition:transform .14s ease,box-shadow .14s ease}
+  .grid:not(.arrange) .gi:hover .ico{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--accent),0 8px 18px rgba(0,0,0,.15)}
+  .grid:not(.arrange) .gi:hover .nm{color:var(--accent)}
+  .lrow{transition:background-color .12s ease}
+  .lrow:hover{background:var(--soft)}
+  .tab:hover:not([aria-selected="true"]){background:var(--card);border-color:var(--accent)}
+}
 .ico.emo{background:var(--soft);font-size:24px}
 .ico.l3{font-size:13px}.gi .ico.l3{font-size:19px}
 .more-btn{align-self:flex-start}
@@ -289,7 +348,7 @@ textarea.big{min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size
 .vaup{display:block;font-size:12px;color:var(--ok);font-weight:600}
 [hidden]{display:none!important}
 /* built-in Calendar tile: weekday and today's date */
-.ico.calico{background:#fff;color:#1b2420;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:0;line-height:1;border:1px solid var(--line)}
+.ico.calico{background:var(--cal-bg,#fff);color:var(--cal-ink,#1b2420);flex-direction:column;display:flex;align-items:center;justify-content:center;gap:0;line-height:1;border:1px solid var(--line)}
 .ico.calico b{color:#e5484d;font-size:8.5px;letter-spacing:.04em;font-weight:800}.ico.calico span{font-size:19px;font-weight:600;margin-top:1px}
 .gi .ico.calico b{font-size:12px}.gi .ico.calico span{font-size:30px;margin-top:2px}
 #backBtn{font-size:26px;padding:0 8px 2px;min-width:36px;margin-right:-6px}
@@ -320,7 +379,7 @@ textarea.big{min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size
 .calday .calitem:first-of-type{border-top:0}
 button.calitem{cursor:pointer}
 .calitem .tag{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--muted)}
-.calitem .tag.f{background:#fde8e6;color:#b42318}.calitem .tag.w{background:#f3e8ff;color:#7e22ce;text-transform:none}.calitem .tag.t{background:#dcf5e3;color:#166534;text-transform:none}
+.calitem .tag.f{background:var(--bad-soft);color:var(--bad)}.calitem .tag.w{background:var(--watch-soft);color:var(--watch);text-transform:none}.calitem .tag.t{background:var(--ok-soft);color:var(--ok);text-transform:none}
 a.calitem{text-decoration:none}.calitem .tag.e{background:var(--accent-soft);color:var(--accent);text-transform:none}
 .calnote{display:block;font-size:13px}
 .calnone{margin:4px 0 0}
@@ -372,10 +431,28 @@ a.calitem{text-decoration:none}.calitem .tag.e{background:var(--accent-soft);col
 @media (min-width:1000px){
   .nbadge{left:calc(50% + 30px)}
   body.has-tabs .wrap{max-width:1600px}
+  body.has-tabs,body.has-tabs.tabs2{padding-bottom:40px}
+  body.has-tabs .toast,body.has-tabs.tabs2 .toast{bottom:28px}
+  .tabbar{position:sticky;top:calc(58px + env(safe-area-inset-top));bottom:auto;z-index:15;border-top:0;border-bottom:1px solid var(--line);padding:8px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .search{top:calc(119px + env(safe-area-inset-top))}
+  body.has-tabs.tabs2 .search{top:calc(169px + env(safe-area-inset-top))}
+  body:not(.has-tabs) .search{top:calc(58px + env(safe-area-inset-top))}
+  .desk-kbd{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
+  .desk-kbd kbd{display:inline-block;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .llist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+  .llist .lrow{border-top:0;border-bottom:1px solid var(--line);margin-bottom:-1px}
+  .llist .lrow:nth-child(even){border-left:1px solid var(--line)}
+  .dcols .llist{display:block}
+  .dcols .llist .lrow{border-bottom:0;margin-bottom:0;border-top:1px solid var(--line)}
+  .dcols .llist .lrow:first-child{border-top:0}
+  .dcols .llist .lrow:nth-child(even){border-left:0}
+  .dcols{margin-top:16px}
+  .dcols .dsec{margin-bottom:18px}
+  .dcols>.dsec>.sec-h,.dcols>.dsec:first-child>.sec-h{margin-top:0}
   .grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:24px 10px;padding:22px 14px}
   .gi{gap:8px}.gi .ico{width:88px;height:88px;border-radius:21px;font-size:34px}.gi .ico.emo{font-size:50px}.gi .ico.l3{font-size:27px}
   .gi .nm{font-size:14px}.gi .ico.calico b{font-size:16px}.gi .ico.calico span{font-size:42px}.gi .star{right:14px}
-  .tabs{max-width:1600px;padding:0 16px}.tab{min-height:44px;font-size:16px}
+  .tabs{max-width:1600px;padding:0 16px}.tab{min-height:42px;font-size:15.5px}
 }
 
 /* desktop: built-in screens (TV, Calendar, Movie releases, VA pay, Calculator) use the extra width */
@@ -406,7 +483,7 @@ a.calitem{text-decoration:none}.calitem .tag.e{background:var(--accent-soft);col
   .calgrid .dots{display:none}
   .dls{display:flex;flex-direction:column;gap:2px;min-width:0}
   .dl{display:block;font-size:12px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:1px 5px;text-align:left;background:var(--soft);color:var(--ink)}
-  .dl.f{background:#fde8e6;color:#b42318}.dl.e{background:var(--accent-soft);color:var(--accent)}.dl.t{background:#dcf5e3;color:#166534}.dl.w{background:#f3e8ff;color:#7e22ce}
+  .dl.f{background:var(--bad-soft);color:var(--bad)}.dl.e{background:var(--accent-soft);color:var(--accent)}.dl.t{background:var(--ok-soft);color:var(--ok)}.dl.w{background:var(--watch-soft);color:var(--watch)}
   .dl.more{background:none;color:var(--muted);padding-left:2px}
 }
 
@@ -436,12 +513,12 @@ a.calitem{text-decoration:none}.calitem .tag.e{background:var(--accent-soft);col
 <body>
 <div class="spooky" aria-hidden="true"><svg class="moon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ffe9b0"/><circle cx="38" cy="40" r="7" fill="#f2d48c"/><circle cx="60" cy="62" r="9" fill="#f2d48c"/><circle cx="62" cy="34" r="4" fill="#f2d48c"/></svg><svg class="web" viewBox="0 0 100 100" fill="none" stroke="#e9dcff" stroke-width="1.2"><path d="M0 0L100 30M0 0L80 70M0 0L35 100M0 0L0 100M0 0L100 0"/><path d="M0 22Q12 14 22 0M0 44Q26 30 44 0M0 66Q40 46 66 0M0 88Q55 62 88 0"/></svg><div class="bat b1"><svg viewBox="0 0 46 22"><path d="M23 7c1.5-3 3-3 3-3l1 3c4-3 9-4 13-2-2 1-3 3-3 5 3-1 6 0 9 2-5 0-9 2-11 6-2-3-5-4-8-3-1-1-2-3-4-3s-3 2-4 3c-3-1-6 0-8 3-2-4-6-6-11-6 3-2 6-3 9-2 0-2-1-4-3-5 4-2 9-1 13 2l1-3s1.5 0 3 3z" fill="#6a4686"/></svg></div><div class="bat b2"><svg viewBox="0 0 46 22"><path d="M23 7c1.5-3 3-3 3-3l1 3c4-3 9-4 13-2-2 1-3 3-3 5 3-1 6 0 9 2-5 0-9 2-11 6-2-3-5-4-8-3-1-1-2-3-4-3s-3 2-4 3c-3-1-6 0-8 3-2-4-6-6-11-6 3-2 6-3 9-2 0-2-1-4-3-5 4-2 9-1 13 2l1-3s1.5 0 3 3z" fill="#6a4686"/></svg></div><div class="bat b3"><svg viewBox="0 0 46 22"><path d="M23 7c1.5-3 3-3 3-3l1 3c4-3 9-4 13-2-2 1-3 3-3 5 3-1 6 0 9 2-5 0-9 2-11 6-2-3-5-4-8-3-1-1-2-3-4-3s-3 2-4 3c-3-1-6 0-8 3-2-4-6-6-11-6 3-2 6-3 9-2 0-2-1-4-3-5 4-2 9-1 13 2l1-3s1.5 0 3 3z" fill="#6a4686"/></svg></div><div class="pumpkins"><svg viewBox="0 0 400 70" preserveAspectRatio="xMidYMax meet"><g fill="#ff7a1a"><ellipse cx="60" cy="50" rx="30" ry="20"/><ellipse cx="46" cy="50" rx="14" ry="19" fill="#e96a10"/><ellipse cx="74" cy="50" rx="14" ry="19" fill="#e96a10"/><rect x="57" y="24" width="6" height="10" rx="2" fill="#4a7a2a"/><ellipse cx="340" cy="54" rx="24" ry="16"/><ellipse cx="329" cy="54" rx="11" ry="15" fill="#e96a10"/><ellipse cx="351" cy="54" rx="11" ry="15" fill="#e96a10"/><rect x="337" y="33" width="5" height="9" rx="2" fill="#4a7a2a"/></g><g fill="#2a1200"><path d="M48 44l6 6h-9zM66 44l6 6h-9zM46 58q14 8 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z"/><path d="M332 49l5 5h-8zM345 49l5 5h-8zM330 60q10 6 20 0l-3 3-3-2-2 3-3-3-3 3z"/></g></svg></div></div>
 <header class="top"><div class="wrap"><button type="button" class="btn small ghost hbtn" id="backBtn" hidden aria-label="Back to links">‹</button><div class="grow"><h1 id="title">Links</h1><div class="sub" id="sub"></div></div>
-  <span id="syncSlot"></span><button type="button" class="btn small ghost hbtn" id="viewBtn" aria-label="Theme and icon size" title="Theme and icon size">🎨</button>
+  <span id="syncSlot"></span><button type="button" class="btn small ghost hbtn" id="viewBtn" aria-label="Theme, view and icon size" title="Theme, view and icon size">🎨</button>
   <button type="button" class="btn small ghost" id="editBtn">Edit</button>
   <button type="button" class="btn small primary hbtn" id="addBtn" aria-label="Add a link">+</button>
 </div></header>
-<main class="wrap" id="view"></main>
 <nav class="tabbar" id="tabbar" aria-label="Tabs" hidden></nav>
+<main class="wrap" id="view"></main>
 <script>
 'use strict';
 /* ===================== shared helpers (identical in every Goobs app) ===================== */
@@ -788,6 +865,7 @@ const Sync = (() => {
   let model = null, db = null, dbKey = 'sync', backend = null, user = null, state0 = 'off';
   let st = { v: 1, enabled: false, joined: false, seen: {}, outbox: {}, order: {} };
   let unsubs = [], remote = {}, ready = {}, flushing = false, retryTimer = null, retries = 0, lastTs = 0, lastN = 0, denied = false, errored = false;
+  let sessionTouched = false, hiddenAt = 0;
   const acked = new Map(), listeners = [];
 
   const canon = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.fromEntries(Object.keys(x).sort().map(y => [y, x[y]])) : x);
@@ -819,14 +897,15 @@ const Sync = (() => {
       if (st.seen[k] === j) continue;
       st.seen[k] = j;
       if (!(k in st.order)) st.order[k] = nextN();
-      st.outbox[k] = { op: 'set', coll: e.coll, id: e.id, data: JSON.parse(j), ts: st.joined ? nextTs() : 0, n: st.order[k] };
+      const prevOp = st.outbox[k], stamp = prevOp && prevOp.ts ? prevOp.ts : (st.joined && sessionTouched ? nextTs() : 0);
+      st.outbox[k] = { op: 'set', coll: e.coll, id: e.id, data: JSON.parse(j), ts: stamp, n: st.order[k] };
       dirty = true;
     }
     for (const k of Object.keys(st.seen)) {
       if (present.has(k)) continue;
       delete st.seen[k];
-      const i = k.indexOf('/');
-      st.outbox[k] = { op: 'del', coll: k.slice(0, i), id: k.slice(i + 1), ts: st.joined ? nextTs() : 0 };
+      const i = k.indexOf('/'), prevOp = st.outbox[k], stamp = prevOp && prevOp.ts ? prevOp.ts : (st.joined && sessionTouched ? nextTs() : 0);
+      st.outbox[k] = { op: 'del', coll: k.slice(0, i), id: k.slice(i + 1), ts: stamp };
       dirty = true;
     }
     if (dirty) save();
@@ -869,7 +948,7 @@ const Sync = (() => {
 
   async function flush() {
     if (flushing || !backend || !user || !st.enabled) return;
-    if (!st.joined && !model.colls.every(c => ready[c])) return;   // first sign-in: read what is there before writing
+    if (!model.colls.every(c => ready[c])) return;   // always read live server snapshots before flushing local outbox
     flushing = true; let failed = false;
     try {
       for (const k of Object.keys(st.outbox)) {
@@ -917,11 +996,18 @@ const Sync = (() => {
     async start({ db: d, key, model: m }) {
       db = d; dbKey = key || 'sync'; model = m;
       if (db) { try { const raw = await idbGet(db, dbKey); if (raw) { const p = JSON.parse(raw); if (p && p.v === 1) st = { ...st, ...p }; } } catch (e) { console.error(e); } }
-      if (typeof window !== 'undefined') window.addEventListener('online', () => { if (!backend) connect(); else { errored = false; flush(); } });
+      if (typeof window !== 'undefined') {
+        window.addEventListener('online', () => { if (!backend) connect(); else { errored = false; watch(); flush(); } });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) { hiddenAt = Date.now(); return; }
+          if (hiddenAt && Date.now() - hiddenAt >= 30000 && user && backend && !pending()) { errored = false; watch(); emit(); }
+        });
+      }
       await connect();
       emit();
     },
-    touch() { if (!st.enabled) return; localDiff(); flush(); emit(); },
+    touch() { sessionTouched = true; if (!st.enabled) return; localDiff(); flush(); emit(); },
+    refresh() { if (!backend) { connect(); return; } errored = false; denied = false; if (user) { watch(); emit(); } },
     onChange(f) { listeners.push(f); },
     status, pending, enabled: () => st.enabled, user: () => user,
     async signIn(email, pw) { if (!backend) throw Object.assign(new Error('offline'), { code: 'auth/network-request-failed' }); await backend.signIn(email, pw); },
@@ -953,7 +1039,7 @@ function syncCardHTML(blurb = '') {
   const t = syncText(), u = Sync.user();
   const btn = s === 'signed-out' || s === 'unavailable' && !u
     ? '<button type="button" class="btn primary block" data-action="sync-signin">Sign in to share</button>'
-    : u ? `<button type="button" class="btn block" data-action="sync-signout">Sign out (${esc(u.email)})</button>` : '';
+    : u ? `<div class="foot" style="margin:10px 0 0"><button type="button" class="btn small" data-action="sync-now">🔄 Sync now</button><button type="button" class="btn small" data-action="sync-signout">Sign out (${esc(u.email)})</button></div>` : '';
   return `<section class="card pad" id="syncCard"><h3>Sharing</h3><p>${t.icon} ${esc(t.text)}</p>${blurb ? `<p class="muted">${esc(blurb)}</p>` : ''}${btn}</section>`;
 }
 function syncSignInDialog() {
@@ -981,10 +1067,12 @@ async function syncAction(a) {
     if (await confirmBox('Sign out?', 'This phone keeps its own copy, but stops sharing until you sign in again.', 'Sign out', false)) await Sync.signOut();
     return true;
   }
+  if (a === 'sync-now') { Sync.refresh(); toast('Checking shared links…'); return true; }
   if (a === 'sync-info') {
     if (Sync.status() === 'signed-out') { syncSignInDialog(); return true; }   // the "Sign in" badge opens the sign-in form directly
     const t = syncText();
-    await msgBox('Sharing', t.text);
+    const act = await askDialog({ title: 'Sharing', body: `<p>${esc(t.text)}</p>`, buttons: [...(Sync.user() ? [{ label: 'Sync now', value: 'now' }] : []), { label: 'OK', value: null, kind: 'primary' }] });
+    if (act === 'now') { Sync.refresh(); toast('Checking shared links…'); }
     return true;
   }
   return false;
@@ -994,8 +1082,22 @@ async function syncAction(a) {
 /* ===================== Links: personal bookmarks ===================== */
 /* views: [key, label, button symbol] */
 /* themes: [id, label, swatch colours, status bar colour]; auto follows the phone's light/dark setting */
-const THEMES = [{ id: 'auto', label: 'Phone', sw: ['#f3f5f9', '#0e1116'] }, { id: 'light', label: 'Light', sw: ['#f3f5f9', '#2563eb'], bar: '#f3f5f9' },
-  { id: 'blue', label: 'Blue', sw: ['#141b28', '#8eaedf'], bar: '#141b28' }, { id: 'halloween', label: 'Halloween', sw: ['#1c1026', '#ff7a1a'], bar: '#1c1026' }];
+const THEMES = [
+  { id: 'auto', label: 'Phone', sw: ['#f3f5f9', '#0e1116'] },
+  { id: 'light', label: 'Light', sw: ['#f3f5f9', '#2563eb'], bar: '#f3f5f9' },
+  { id: 'dark', label: 'Dark', sw: ['#141b28', '#8eaedf'], bar: '#141b28' },
+  { id: 'sand', label: 'Sand', sw: ['#faf6ee', '#a16207'], bar: '#faf6ee' },
+  { id: 'rose', label: 'Rose', sw: ['#fdf5f8', '#be185d'], bar: '#fdf5f8' },
+  { id: 'halloween', label: 'Halloween', sw: ['#1c1026', '#ff7a1a'], bar: '#1c1026' },
+  { id: 'christmas', label: 'Christmas', sw: ['#166534', '#b91c1c'], bar: '#14532d' },
+  { id: 'fall', label: 'Fall', sw: ['#9a3412', '#c2410c'], bar: '#9a3412' }
+];
+{ /* falling snow / leaves & lights for Christmas and Fall themes */
+  const mk = (cls, chars, n) => `<div class="deco ${cls}" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="left:${(i * 97) % 100}%;animation-duration:${14 + (i * 7) % 13}s;animation-delay:-${(i * 3.7) % 20}s">${chars[i % chars.length]}</i>`).join('')}</div>`;
+  document.body.insertAdjacentHTML('afterbegin', mk('xmas', ['❄', '❅', '❆'], 16) + mk('fall', ['🍂', '🍁', '🍂'], 12));
+  const hdr = document.querySelector('header.top');
+  if (hdr) hdr.insertAdjacentHTML('beforeend', `<div class="lights" aria-hidden="true">${'<b></b>'.repeat(28)}</div>`);
+}
 /* icon size on this device: smaller fits more icons in a row; names and icons scale together */
 const ISZ = [0.6, 0.7, 0.8, 0.9, 1, 1.15, 1.3];
 const iszHTML = () => `<div class="isz" role="group" aria-label="Icon size on this device"><button type="button" class="btn" data-isz="-1" aria-label="Smaller icons"${state.isz === ISZ[0] ? ' disabled' : ''}><span class="sm">A</span>−</button><span class="isz-v" aria-live="polite">${Math.round(state.isz * 100)}%</span><button type="button" class="btn" data-isz="1" aria-label="Larger icons"${state.isz === ISZ[ISZ.length - 1] ? ' disabled' : ''}>A+</button><button type="button" class="btn ghost small reset" data-isz="0"${state.isz === 1 ? ' disabled' : ''}>Reset</button></div>`;
@@ -1024,6 +1126,16 @@ const pickTheme = e => {
   $$('[data-theme-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
 };
 document.addEventListener('click', pickTheme); document.addEventListener('keydown', pickTheme);
+const viewModeHTML = () => `<div class="seg" id="viewPick" role="group" aria-label="View on this device"><button type="button" class="chip" data-view-pick="icons" aria-pressed="${state.view !== 'list'}">⊞ Icons</button><button type="button" class="chip" data-view-pick="list" aria-pressed="${state.view === 'list'}">☰ List</button></div>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-view-pick]'); if (!b) return;
+  e.preventDefault();
+  state.view = b.dataset.viewPick === 'list' ? 'list' : 'icons';
+  save();
+  $$('[data-view-pick]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.viewPick === state.view)));
+  const wrap = $('#iszWrap'); if (wrap) wrap.hidden = state.view === 'list';
+  if (!route()) render();
+});
 const APP_ID = 'goobs-links', DB_NAME = 'goobs-links-db', SCHEMA = 1;
 const MAX_LINKS = 2000, MAX_GROUPS = 100, MAX_SECS = 300, RECENT_N = 4;
 const COLORS = ['#2563eb', '#0d9488', '#ea580c', '#9333ea', '#e11d48', '#16a34a', '#ca8a04', '#0891b2', '#7c3aed', '#db2777', '#4d7c0f', '#b45309'];
@@ -1036,7 +1148,8 @@ const DRAWN = {
 const drawnOf = e => (/^§(\w+)$/.test(str(e)) && DRAWN[e.slice(1)] ? e.slice(1) : '');
 
 /* ---- model ---- */
-const defaultState = () => ({ v: 1, view: 'all', theme: 'auto', isz: 1, builtins: [], tv: { follow: [], slot: 'all', by: 'time', nets: ['ABC', 'CBS', 'NBC', 'FOX', 'The CW'] }, cal: { events: [], holidays: true }, planner: [], rel: { type: 'disc', view: 'list', follow: [] }, groups: [], sections: [], links: [], lastGroup: '', homeName: '', tab: '', tabRows: 1 });
+const savedTheme = () => { try { const t = localStorage.getItem('goobs-links-theme'), id = t === 'blue' ? 'dark' : t; return THEMES.some(x => x.id === id) ? id : 'auto'; } catch { return 'auto'; } };
+const defaultState = () => ({ v: 1, view: 'icons', theme: savedTheme(), isz: 1, builtins: [], tv: { follow: [], slot: 'all', by: 'time', nets: ['ABC', 'CBS', 'NBC', 'FOX', 'The CW'] }, cal: { events: [], holidays: true }, planner: [], rel: { type: 'disc', view: 'list', follow: [] }, groups: [], sections: [], links: [], lastGroup: '', homeName: '', tab: '', tabRows: 1 });
 const clampStr = (v, n) => str(v).trim().slice(0, n);
 /* built-in screens that sit in your list like any link (address app:tv / app:calendar) */
 const APPS = { tv: { name: 'TV listings', emoji: '📺', sub: () => 'New and live episodes' },
@@ -1100,7 +1213,8 @@ function normState(s) {
   const ids = new Set(groups.map(g => g.id)), lseen = new Set();
   const links = (Array.isArray(s.links) ? s.links : []).map(l => normLink(l, ids)).filter(l => l && !lseen.has(l.id) && lseen.add(l.id)).slice(0, MAX_LINKS);
   groups.forEach((g, i) => { if (g.o == null) g.o = i; }); links.forEach((l, i) => { if (l.o == null) l.o = i; });
-  const out = { v: 1, view: 'all', groups, sections: normSections(s.sections, ids), links, lastGroup: ids.has(str(s.lastGroup)) ? str(s.lastGroup) : '', homeName: clampStr(s.homeName, 40), tab: ids.has(str(s.tab)) ? str(s.tab) : '', tabRows: s.tabRows === 2 ? 2 : 1, isz: ISZ.includes(+s.isz) ? +s.isz : 1, theme: THEMES.some(t => t.id === s.theme) ? s.theme : 'auto',
+  const rawTheme = s.theme === 'blue' ? 'dark' : s.theme;
+  const out = { v: 1, view: s.view === 'list' ? 'list' : 'icons', groups, sections: normSections(s.sections, ids), links, lastGroup: ids.has(str(s.lastGroup)) ? str(s.lastGroup) : '', homeName: clampStr(s.homeName, 40), tab: ids.has(str(s.tab)) ? str(s.tab) : '', tabRows: s.tabRows === 2 ? 2 : 1, isz: ISZ.includes(+s.isz) ? +s.isz : 1, theme: THEMES.some(t => t.id === rawTheme) ? rawTheme : 'auto',
     builtins: (Array.isArray(s.builtins) ? s.builtins : []).filter(k => APPS[k]), cal: normCal(s.cal), planner: normPlanner(s.planner), rel: normRel(s.rel), tv: { follow: normFollow(s.tv), slot: s.tv && ['all', 'now', 'prime'].includes(s.tv.slot) ? s.tv.slot : 'all',
       by: s.tv && s.tv.by === 'net' ? 'net' : 'time', nets: s.tv && Array.isArray(s.tv.nets) ? [...new Set(s.tv.nets.filter(n => typeof n === 'string').map(n => clampStr(n, 40)).filter(Boolean))].slice(0, 60) : ['ABC', 'CBS', 'NBC', 'FOX', 'The CW'] } };
   resort(out); fillAllOrder(out); fixSecs(out); return out;
@@ -1192,7 +1306,10 @@ document.addEventListener('error', e => {
 document.addEventListener('load', e => {
   const img = e.target; if (!(img instanceof HTMLImageElement) || !img.dataset.c) return;
   if (img.naturalWidth && img.naturalWidth < 8) { img.dispatchEvent(new Event('error')); return; }   /* 1-pixel placeholders */
+  if (img.naturalWidth && Math.max(img.naturalWidth, img.naturalHeight || 0) <= 72) img.classList.add('fav');
+  else img.classList.remove('fav');
   img.classList.add('ok');
+  if (img.parentElement) img.parentElement.classList.add('has-img');
   const l = linkById(img.dataset.id), src = img.getAttribute('src');
   if (l && l.icon !== src) { l.icon = src; l.iconAt = Date.now(); saveSoon(); }
   if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ keepIcon: src });   /* kept for offline */
@@ -1279,10 +1396,16 @@ const view = $('#view');
 function linkHTML(l) {
   const app = appOf(l.url), open = app ? `href="#${app}" data-open="${esc(l.id)}"` : `href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" data-open="${esc(l.id)}"`;
   const out = app === 'releases' ? relOutThisWeek().length : 0;   /* a badge when a movie you're watching for is out this week */
-  return `<a class="gi" ${open} title="${esc(app ? APPS[app].sub() : l.note || shortUrl(l.url))}">${tileHTML(l)}<span class="nm">${esc(l.name)}</span>${out ? `<span class="nbadge" aria-label="${out} out this week">${out}</span>` : ''}</a>`;
+  return `<a class="gi" ${open} title="${esc(app ? APPS[app].sub() : l.note || shortUrl(l.url))}">${tileHTML(l)}${l.fav ? '<span class="star" aria-label="Favorite">★</span>' : ''}<span class="nm">${esc(l.name)}</span>${out ? `<span class="nbadge" aria-label="${out} out this week">${out}</span>` : ''}</a>`;
 }
-const block = list => `<div class="card grid">${list.map(linkHTML).join('')}</div>`;
-function matches(l, words) { const hay = (l.name + ' ' + l.url + ' ' + tabName(tabOf(l)) + ' ' + (secById(l.sec) ? secById(l.sec).name : '') + ' ' + l.note).toLowerCase(); return words.every(w => hay.includes(w)); }
+function linkRowHTML(l) {
+  const app = appOf(l.url), open = app ? `href="#${app}" data-open="${esc(l.id)}"` : `href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" data-open="${esc(l.id)}"`;
+  const out = app === 'releases' ? relOutThisWeek().length : 0;
+  const sub = app ? APPS[app].sub() : [shortUrl(l.url), l.note].filter(Boolean).join(' · ');
+  return `<a class="lrow" ${open}>${tileHTML(l)}<span class="main"><span class="nm">${esc(l.name)}${l.fav ? '<span class="star" aria-label="Favorite">★</span>' : ''}${out ? `<span class="badge bad">${out} out</span>` : ''}</span><span class="host">${esc(sub)}</span></span></a>`;
+}
+const block = list => state.view === 'list' ? `<div class="card llist">${list.map(linkRowHTML).join('')}</div>` : `<div class="card grid">${list.map(linkHTML).join('')}</div>`;
+function matches(l, words) { const hay = (l.name + ' ' + l.url + ' ' + tabName(tabOf(l)) + ' ' + (secById(l.sec) ? secById(l.sec).name : '') + ' ' + l.note + (l.fav ? ' ★ fav favorite' : '')).toLowerCase(); return words.every(w => hay.includes(w)); }
 function render() {
   applyTheme();
   const app = route();
@@ -1309,26 +1432,27 @@ function render() {
     return;
   }
   const words = ui.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let html = `<div class="search"><input id="q" type="search" placeholder="Search all tabs" value="${esc(ui.q)}" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Search links in all tabs"></div>`;
+  let html = `<div class="search"><div class="search-row"><input id="q" type="search" placeholder="Search all tabs" value="${esc(ui.q)}" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Search links in all tabs"><span class="desk-kbd" aria-hidden="true"><kbd>/</kbd> search · <kbd>1–9</kbd> tabs · <kbd>N</kbd> add · <kbd>E</kbd> edit</span></div></div>`;
   if (words.length) {   /* search looks in every tab; results are listed under their tab */
     const hits = allOrder().filter(l => matches(l, words));
     if (!hits.length) html += '<div class="empty"><h2>No matches</h2></div>';
-    for (const x of tabsList()) { const h = hits.filter(l => tabOf(l) === x.id); if (h.length) html += `<div class="sec-h"><span>${esc(x.name)}</span><span>${h.length}</span></div>${block(h)}`; }
-    view.innerHTML = html; return;
+    for (const x of tabsList()) { const h = hits.filter(l => tabOf(l) === x.id); if (h.length) html += `<div class="sec-h"><span>${esc(x.name)}</span><span class="sec-cnt">${h.length}</span></div>${block(h)}`; }
+    view.innerHTML = html; deskCols(view, 2); return;
   }
   const secs = secsOf(t), top = secLinks(t, '');
-  if (ui.edit) {   /* each section is its own grid: drag icons within one, between them, or onto a tab below */
-    const gi = l => `<a class="gi" href="#" data-id="${esc(l.id)}">${tileHTML(l)}<span class="nm">${esc(l.name)}</span></a>`;
-    html += `<p class="arrange-tip">Drag icons to rearrange, into another section, or onto a tab below. Tap an icon to edit it, a tab to rename it.</p>`;
+  if (ui.edit) {   /* each section is its own grid: drag icons within one, between them, or onto another tab */
+    const gi = l => `<a class="gi" href="#" data-id="${esc(l.id)}">${tileHTML(l)}${l.fav ? '<span class="star" aria-hidden="true">★</span>' : ''}<span class="nm">${esc(l.name)}</span></a>`;
+    html += `<p class="arrange-tip">Drag icons to rearrange, into another section, or onto another tab. Tap an icon to edit it, a tab to rename it.</p>`;
     if (top.length || !secs.length) html += `<div class="card grid arrange" data-sec="" data-empty="${secs.length ? 'Drag icons here to put them above the sections' : 'Drag icons here'}">${top.map(gi).join('')}</div>`;
     for (const x of secs) html += `<div class="sec-h sec-ed"><span>${esc(x.name)}</span><button type="button" class="btn small ghost" data-act="sedit" data-id="${esc(x.id)}">✎ Edit section</button></div><div class="card grid arrange sec" data-sec="${esc(x.id)}" data-empty="Drag icons here">${secLinks(t, x.id).map(gi).join('')}</div>`;
     if (secs.length && !top.length) html += `<div class="sec-h"><span>No section</span></div><div class="card grid arrange sec" data-sec="" data-empty="Drag icons here to take them out of a section"></div>`;
     html += toolsHTML();
   } else if (list.length || secs.length) {
     if (top.length) html += block(top);
-    for (const x of secs) { const sl = secLinks(t, x.id); html += `<div class="sec-h"><span>${esc(x.name)}</span><span>${sl.length || ''}</span></div>${sl.length ? block(sl) : '<div class="card secempty">No links here yet. Tap Edit and drag some in.</div>'}`; }
+    for (const x of secs) { const sl = secLinks(t, x.id); html += `<div class="sec-h"><span>${esc(x.name)}</span>${sl.length ? `<span class="sec-cnt">${sl.length}</span>` : ''}</div>${sl.length ? block(sl) : '<div class="card secempty">No links here yet. Tap Edit and drag some in.</div>'}`; }
   } else html += `<div class="empty tabempty"><h2>Nothing in ${esc(tabName(t))} yet</h2><p>Tap <b>+</b> to add a link here, or tap Edit and drag icons onto this tab.</p></div>`;
   view.innerHTML = html;
+  if (!ui.edit) deskCols(view, 2);
 }
 /* the tab bar: always at the bottom of the links screen */
 let shownTab = null;
@@ -1382,6 +1506,7 @@ function linkDialog(l) {
       { name: 'sec', label: 'Section', type: 'select', value: l ? (secById(l.sec) ? l.sec : '') : (ui.addSec && secById(ui.addSec) && secById(ui.addSec).tab === curTab() ? ui.addSec : ''), options: secOptions(l ? tabOf(l) : curTab()) },
       { name: 'newSec', label: 'New section name', value: '', placeholder: 'e.g. Bills, Banking' },
       { name: 'emoji', label: 'Icon', value: l ? l.emoji : '' },
+      { name: 'fav', label: '★ Favorite (pin to top of section)', type: 'checkbox', value: !!(l && l.fav) },
       { name: 'note', label: 'Note (optional, found by search)', value: l ? l.note : '' }
     ],
     submitLabel: isNew ? 'Save' : 'Save',
@@ -1396,9 +1521,17 @@ function linkDialog(l) {
       let sec = v.sec;
       if (sec === '__new') { sec = makeSection(group, v.newSec); if (!sec) return 'That’s the most sections this app holds.'; }
       if (sec && (!secById(sec) || secById(sec).tab !== group)) sec = '';
-      const rec = { name: clampStr(v.name, 60) || autoName(url), url, group, sec, emoji: pick.img ? '' : clampStr(v.emoji, 16), img: pick.img, note: clampStr(v.note, 300) };
-      if (l) { if (l.url !== url) { l.icon = ''; l.iconAt = 0; } if (tabOf(l) !== group || (secById(l.sec) ? l.sec : '') !== sec) l.a = nextAll(); Object.assign(l, rec); }
-      else { if (state.links.length >= MAX_LINKS) return 'That’s the most links this app holds.'; state.links.push(normLink({ ...rec, id: uid(), added: Date.now(), o: nextOrd(state.links), a: nextAll() }, new Set(state.groups.map(g => g.id)))); }
+      const rec = { name: clampStr(v.name, 60) || autoName(url), url, group, sec, fav: !!v.fav, emoji: pick.img ? '' : clampStr(v.emoji, 16), img: pick.img, note: clampStr(v.note, 300) };
+      const topA = () => { const peers = secLinks(group, sec).filter(x => x !== l); return peers.length ? Math.min(...peers.map(x => (x.a == null ? 0 : x.a))) - 1 : nextAll(); };
+      if (l) {
+        const moved = tabOf(l) !== group || (secById(l.sec) ? l.sec : '') !== sec, newlyFav = !l.fav && rec.fav;
+        if (l.url !== url) { l.icon = ''; l.iconAt = 0; }
+        if (newlyFav || (moved && rec.fav)) l.a = topA(); else if (moved) l.a = nextAll();
+        Object.assign(l, rec);
+      } else {
+        if (state.links.length >= MAX_LINKS) return 'That’s the most links this app holds.';
+        state.links.push(normLink({ ...rec, id: uid(), added: Date.now(), o: nextOrd(state.links), a: rec.fav ? topA() : nextAll() }, new Set(state.groups.map(g => g.id))));
+      }
       commit(); if (isNew) toast(group === curTab() ? `Added ${rec.name}` : `Added ${rec.name} to ${tabName(group)}`);
     }
   });
@@ -1654,9 +1787,15 @@ window.addEventListener('pointermove', e => {
       if (past && (g !== drag.el.parentElement || g.lastElementChild !== drag.el)) g.appendChild(drag.el);
     }
   }
-  const barTop = $('#tabbar').hidden ? innerHeight : $('#tabbar').getBoundingClientRect().top;
-  if (e.clientY < 70) window.scrollBy(0, -12); else if (e.clientY > barTop - 60 && e.clientY < barTop) window.scrollBy(0, 12);   /* scroll near the edges, but not while over the tabs */
-  else if (e.clientY >= barTop) { const u = document.elementFromPoint(e.clientX, e.clientY), tabs = u && u.closest && u.closest('#tabbar .tabs'); if (tabs) { if (e.clientX < 44) tabs.scrollLeft -= 10; else if (e.clientX > innerWidth - 44) tabs.scrollLeft += 10; } }   /* over the tabs: slide them to reach one that's off screen */
+  const barEl = $('#tabbar'), br = !barEl.hidden ? barEl.getBoundingClientRect() : null;
+  const overBar = br && e.clientY >= br.top && e.clientY <= br.bottom;
+  if (overBar) {
+    const u = document.elementFromPoint(e.clientX, e.clientY), tabs = u && u.closest && u.closest('#tabbar .tabs');
+    if (tabs) { if (e.clientX < br.left + 60) tabs.scrollLeft -= 10; else if (e.clientX > br.right - 60) tabs.scrollLeft += 10; }
+  } else {
+    const topEdge = DESK.matches && br ? br.bottom + 36 : 70, botEdge = !DESK.matches && br ? br.top - 60 : innerHeight - 60;
+    if (e.clientY < topEdge) window.scrollBy(0, -12); else if (e.clientY > botEdge) window.scrollBy(0, 12);
+  }
   placeDrag(e);
 }, { passive: false });
 function endDrag(e) {
@@ -1691,7 +1830,7 @@ $('#tabbar').addEventListener('click', e => {
 });
 
 $('#addBtn').onclick = () => linkDialog(null);
-$('#viewBtn').onclick = () => askDialog({ title: 'Theme and icon size', body: `<p class="muted">Each device keeps its own theme and icon size.</p>${themesHTML()}<h3 class="dlg-sub">Icon size</h3>${iszHTML()}`, buttons: [{ label: 'Done', value: null, kind: 'primary' }] });
+$('#viewBtn').onclick = () => askDialog({ title: 'Theme and view', body: `<p class="muted">Each device keeps its own theme, view and icon size.</p>${themesHTML()}<h3 class="dlg-sub">Bookmark view</h3>${viewModeHTML()}<div id="iszWrap"${state.view === 'list' ? ' hidden' : ''}><h3 class="dlg-sub">Icon size</h3>${iszHTML()}</div><p class="hint" style="margin-top:14px">Desktop keys: <b>/</b> search · <b>1–9</b> tabs · <b>N</b> add · <b>E</b> edit · <b>Esc</b> back</p>`, buttons: [{ label: 'Done', value: null, kind: 'primary' }] });
 $('#editBtn').onclick = () => { ui.edit = !ui.edit; render(); };
 /* TV and Calendar are #tv and #calendar, so the phone's back swipe works too */
 $('#backBtn').onclick = () => { if (ui.fromLinks) history.back(); else { history.replaceState(null, '', location.pathname + location.search); render(); } };
@@ -2160,7 +2299,7 @@ async function calLoadWatch() {
 const DESK = matchMedia('(min-width: 1000px)');
 DESK.addEventListener('change', () => render());
 /* side-by-side sections: each "heading + its list" becomes one block, and the blocks flow into columns */
-function deskCols(box) {
+function deskCols(box, maxCols = 3) {
   if (!DESK.matches) return;
   const secs = []; let cur = null;
   for (const k of [...box.children]) {
@@ -2169,7 +2308,7 @@ function deskCols(box) {
     else cur = null;
   }
   if (secs.length < 2) return;
-  const cols = document.createElement('div'); cols.className = 'dcols' + (secs.length >= 5 ? ' many' : '');
+  const cols = document.createElement('div'); cols.className = 'dcols' + (maxCols >= 3 && secs.length >= 5 ? ' many' : '');
   secs[0][0].before(cols);
   for (const x of secs) { const w = document.createElement('div'); w.className = 'dsec'; w.append(...x); cols.append(w); }
 }
@@ -2712,8 +2851,46 @@ view.addEventListener('click', e => {
 /* a keyboard works too (Mac, iPad with a keyboard) */
 document.addEventListener('keydown', e => {
   if (route() !== 'calc' || $('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape' && !calc.err && calc.entry === '0' && !calc.tokens.length && !calc.done) { e.preventDefault(); $('#backBtn').click(); return; }
   const map = { Enter: '=', '=': '=', Backspace: 'back', Escape: 'ac', Delete: 'ac', x: '*', X: '*', ',': '.' }, k = map[e.key] || e.key;
   if (/^[\d.%+\-*/=]$/.test(k) || ['back', 'ac'].includes(k)) { e.preventDefault(); calcPress(k); }
+});
+/* Desktop keyboard shortcuts: / search, 1-9 switch tabs, N add link, E toggle edit, Esc step back */
+document.addEventListener('keydown', e => {
+  if ($('dialog[open]') || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+  const el = document.activeElement, inField = !!(el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable));
+  const app = route();
+  if (e.key === 'Escape') {
+    if (inField) {
+      if (el.id === 'q' && ui.q) { e.preventDefault(); ui.q = ''; render(); return; }
+      if (el.id === 'tq' && tvUi.q) { e.preventDefault(); tvUi.q = ''; render(); return; }
+      el.blur(); return;
+    }
+    if (!app) {
+      if (ui.q) { e.preventDefault(); ui.q = ''; render(); return; }
+      if (ui.edit) { e.preventDefault(); ui.edit = false; render(); return; }
+      return;
+    }
+    if (app === 'tv') { if (tvUi.found) { e.preventDefault(); tvUi.found = null; tvUi.find = ''; render(); return; } if (tvUi.open) { e.preventDefault(); tvUi.open = ''; render(); return; } }
+    if (app === 'releases') { if (relUi.found) { e.preventDefault(); relUi.found = null; relUi.find = ''; render(); return; } if (relUi.open) { e.preventDefault(); relUi.open = ''; render(); return; } }
+    if (app !== 'calc') { e.preventDefault(); $('#backBtn').click(); }
+    return;
+  }
+  if (inField) return;
+  if (e.key === '/') {
+    const box = !app ? $('#q') : app === 'tv' ? ($('#tq') || $('#tfind')) : app === 'releases' ? $('#rfind') : null;
+    if (box) { e.preventDefault(); box.focus(); box.select && box.select(); }
+    return;
+  }
+  if (app) return;
+  if (/^[1-9]$/.test(e.key)) {
+    const list = tabsList(), idx = +e.key - 1;
+    if (idx < list.length) { e.preventDefault(); showTab(list[idx].id); }
+  } else if (e.key === 'n' || e.key === 'N') {
+    e.preventDefault(); linkDialog(null);
+  } else if (e.key === 'e' || e.key === 'E') {
+    e.preventDefault(); ui.edit = !ui.edit; render();
+  }
 });
 
 /* ===================== Icon library: drawn icons (Lucide, ISC license, lucide.dev) and emoji, for the icon picker ===================== */
